@@ -109,6 +109,10 @@ third_party/uxplay/             （可选）放打包好的 uxplay.exe 和 DLL
 - [ ] 托盘图标、窗口置顶
 - [ ] 打包成不需要 MSYS2 的绿色版
 
-## 致谢与许可
+## 许可证
 
-投屏核心是 [UxPlay](https://github.com/FDH2/UxPlay)（GPL-3.0）。本仓库不包含 UxPlay 的代码，只把它当作独立进程调用。分发 uxplay.exe 时，请遵守 GPL-3.0 的要求。
+本项目代码以 [MIT 许可证](LICENSE) 发布。
+
+## 致谢
+
+投屏核心是 [UxPlay](https://github.com/FDH2/UxPlay)（GPL-3.0）。本仓库不包含 UxPlay 的代码，只把它当作独立进程调用，所以本项目的 MIT 许可证不受影响。如果你分发 uxplay.exe，需要单独遵守 GPL-3.0 的要求，例如同时提供它的源码或源码链接。
