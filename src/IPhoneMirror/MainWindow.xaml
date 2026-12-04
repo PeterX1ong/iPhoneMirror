@@ -1,0 +1,62 @@
+<Window x:Class="IPhoneMirror.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="iPhone 投屏" Width="640" Height="560" MinWidth="520" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+    <DockPanel Margin="16">
+
+        <!-- 设置区 -->
+        <Grid DockPanel.Dock="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="uxplay.exe" Margin="0,0,12,8" />
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="UxPlayPathBox" Margin="0,0,8,8"
+                     ToolTip="留空则自动查找：程序目录\uxplay\uxplay.exe，或 C:\msys64\ucrt64\bin\uxplay.exe" />
+            <Button Grid.Row="0" Grid.Column="2" Content="浏览…" Padding="12,2" Margin="0,0,0,8"
+                    Click="Browse_Click" />
+
+            <TextBlock Grid.Row="1" Text="设备名称" Margin="0,0,12,8" />
+            <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" x:Name="DeviceNameBox" Margin="0,0,0,8"
+                     ToolTip="在 iPhone 控制中心「屏幕镜像」列表里显示的名字" />
+
+            <TextBlock Grid.Row="2" Text="分辨率" Margin="0,0,12,8" />
+            <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBox x:Name="WidthBox" Width="64" />
+                <TextBlock Text=" × " />
+                <TextBox x:Name="HeightBox" Width="64" />
+                <TextBlock Text="帧率" Margin="24,0,8,0" />
+                <TextBox x:Name="FpsBox" Width="48" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,8">
+                <CheckBox x:Name="FullScreenBox" Content="全屏" Margin="0,0,20,0" />
+                <CheckBox x:Name="AudioBox" Content="传输声音" Margin="0,0,20,0" />
+                <CheckBox x:Name="DebugBox" Content="详细日志" />
+            </StackPanel>
+        </Grid>
+
+        <!-- 操作区 -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,8,0,12">
+            <Button x:Name="StartStopButton" Content="开始投屏" Width="120" Height="32"
+                    Click="StartStop_Click" />
+            <Button Content="检查环境" Width="90" Height="32" Margin="8,0,0,0" Click="Check_Click" />
+            <TextBlock x:Name="StatusText" Text="未启动" Margin="16,0,0,0" Foreground="Gray" />
+        </StackPanel>
+
+        <!-- 日志 -->
+        <TextBox x:Name="LogBox" IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                 TextWrapping="NoWrap" />
+    </DockPanel>
+</Window>

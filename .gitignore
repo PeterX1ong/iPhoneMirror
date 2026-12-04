@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+third_party/UxPlay-src/
+third_party/uxplay/*
+!third_party/uxplay/README.md

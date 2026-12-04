@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>iPhoneMirror</AssemblyName>
+    <RootNamespace>IPhoneMirror</RootNamespace>
+  </PropertyGroup>
+
+  <!-- 如果把 uxplay.exe 及其 DLL 放进 third_party/uxplay，构建时一起复制到输出目录 -->
+  <ItemGroup>
+    <None Include="..\..\third_party\uxplay\**\*" Exclude="..\..\third_party\uxplay\README.md"
+          Link="uxplay\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
